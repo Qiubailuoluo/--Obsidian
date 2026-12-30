@@ -1,4 +1,4 @@
-语言基础（类型、接口、泛型、tsconfig）回 [[01-编程基础/前端基础语言/框架-总览/00-索引]] 的 TypeScript 章。  
+语言基础（类型、接口、泛型、tsconfig）回 [[01-编程基础/前端基础语言/00-索引|前端基础语言]] 的 TypeScript 章。  
 本篇只写 **Vue SFC 里怎么标类型**。
 
 # 1. script setup + lang=ts

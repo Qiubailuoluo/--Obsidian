@@ -74,5 +74,5 @@ WantedBy=multi-user.target
 - `systemctl` / `journalctl` 管服务生命周期；enabled 管开机，active 管现在。  
 - 不要两套监督同时拉同一个端口。
 
-下一篇：[[04-远程SSH]]  
-返回：[[00-总览/00-索引]]
+下一篇：[[04-远程SSH与防火墙#远程SSH|远程SSH]]  
+返回：[[02-计算机基础/操作系统/Linux/00-索引|Linux]]
