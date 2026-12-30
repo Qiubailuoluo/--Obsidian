@@ -164,6 +164,11 @@ public class AuthService {
     private final JwtService jwtService;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
+    public AuthService(UserMapper userMapper, JwtService jwtService) {
+        this.userMapper = userMapper;
+        this.jwtService = jwtService;
+    }
+
     public LoginVO login(String username, String rawPassword) {
         UserEntity user = userMapper.findByUsername(username);
         if (user == null || !encoder.matches(rawPassword, user.getPasswordHash())) {
@@ -229,7 +234,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             "/api/auth/register",
             "/doc.html",
             "/v3/api-docs",
-            "/swagger-ui"
+            "/swagger-ui",
+            "/webjars"
     );
 
     public JwtAuthFilter(JwtService jwtService) {
@@ -249,11 +255,16 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             res.setStatus(401);
             return;
         }
+        Long userId;
         try {
-            UserContext.set(jwtService.parseUserId(header.substring(7)));
-            chain.doFilter(req, res);
+            userId = jwtService.parseUserId(header.substring(7));
         } catch (Exception e) {
-            res.setStatus(401);
+            res.setStatus(401); // 只把“令牌无效”算作 401，下游业务异常照常抛出
+            return;
+        }
+        try {
+            UserContext.set(userId);
+            chain.doFilter(req, res);
         } finally {
             UserContext.clear();
         }
@@ -307,7 +318,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain api(HttpSecurity http, JwtAuthFilter jwtFilter) throws Exception {
+    SecurityFilterChain api(HttpSecurity http, JwtService jwtService) throws Exception {
         http
             // 无状态 API：关 CSRF、不建 Session
             .csrf(csrf -> csrf.disable())
@@ -317,7 +328,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             // 自己的 JWT 过滤器放在用户名密码过滤器之前
-            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
+        // 用 Security 方案时删掉上面的 FilterConfig，避免过滤器注册两次
         return http.build();
     }
 }

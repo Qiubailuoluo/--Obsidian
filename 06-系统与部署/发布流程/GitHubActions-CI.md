@@ -11,7 +11,7 @@ flowchart LR
   test -->|main 分支| image[打镜像<br/>docker build + push]
   image --> deploy[部署<br/>SSH 到服务器 compose pull + up]
   deploy --> check[健康检查<br/>curl /actuator/health]
-  check -->|失败| rollback[回滚到上一镜像标签]
+  check -->|失败| rollback[手动回滚到上一镜像标签]
 ```
 
 - PR：只跑构建和测试，结果显示在 PR 页面，作为合并门槛（配合分支保护）。
@@ -129,7 +129,9 @@ action 的主版本（`@v4`、`@v6`）会升级，抄之前到各 action 的仓�
 | 端口与日志核对 | Health check 步骤 |
 | 回滚：拷回上一版 | 用上一个提交 id 的标签重新 `up -d` |
 
-前端（Vue / Flutter Web）同理：`npm ci && npm run build`，产物打进 Nginx 镜像或上传到静态托管。
+下面的示例工作流没有自动回滚步骤，健康检查失败后要按上表手动处理。
+
+前端同理：Vue 用 `npm ci && npm run build`，Flutter Web 用 `flutter build web`，产物打进 Nginx 镜像或上传到静态托管。
 
 # 6. 常见坑
 

@@ -57,6 +57,7 @@ spring:
 ```java
 package com.example.demo.config;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -79,6 +80,14 @@ public class RedisConfig {
         // 值用 JSON；也可用 Jackson2JsonRedisSerializer<>(YourClass.class) 绑死类型
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
+        // 写入类型信息，读回来才是原来的类而不是 Map；只放行自己的包和 JDK 类型
+        mapper.activateDefaultTyping(
+                BasicPolymorphicTypeValidator.builder()
+                        .allowIfSubType("com.example.demo")
+                        .allowIfSubType("java.")
+                        .build(),
+                ObjectMapper.DefaultTyping.NON_FINAL,
+                JsonTypeInfo.As.PROPERTY);
         // 若值类型多样，Generic 序列化可能写 @class；单类型项目可改用具体 Class 的 Serializer
         GenericJackson2JsonRedisSerializer valSer = new GenericJackson2JsonRedisSerializer(mapper);
 

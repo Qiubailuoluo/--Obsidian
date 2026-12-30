@@ -92,13 +92,19 @@ def parse_user_id(token: str) -> int:
 ```python
 from fastapi import APIRouter, HTTPException
 from passlib.context import CryptContext
+from pydantic import BaseModel
 
 pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+class LoginIn(BaseModel):
+    username: str
+    password: str
+
+
 @router.post("/login")
-def login(username: str, password: str) -> dict[str, str]:
+def login(body: LoginIn) -> dict[str, str]:  # 账号密码走请求体，不进 URL
     # user = 查库…
     # if user is None or not pwd.verify(password, user.password_hash):
     #     raise HTTPException(status_code=401, detail="bad credentials")
@@ -229,7 +235,10 @@ app = FastAPI()
 @app.exception_handler(BizError)
 async def on_biz(_: Request, exc: BizError) -> JSONResponse:
     body = Result.fail(exc.code, exc.message)
-    return JSONResponse(status_code=400, content=body.model_dump())
+    status = exc.code // 100  # 40400 → 404，40100 → 401
+    if not 400 <= status < 600:
+        status = 400
+    return JSONResponse(status_code=status, content=body.model_dump())
 
 
 @app.exception_handler(RequestValidationError)

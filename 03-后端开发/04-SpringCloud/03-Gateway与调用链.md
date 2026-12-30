@@ -11,7 +11,7 @@
 |----|------|
 | 依赖 | `spring-cloud-starter-gateway-server-webflux`（2025.0 起的新名，旧名 `spring-cloud-starter-gateway` 已弃用）；发现：`…-nacos-discovery` |
 | 注意 | Gateway 与 `spring-boot-starter-web`（MVC）不要混在同一模块抢服务器 |
-| 配置 | `spring.cloud.gateway.routes` 或发现路由 |
+| 配置 | `spring.cloud.gateway.server.webflux.routes` 或发现路由 |
 | 进程 | 独立 `gateway` 模块 |
 
 ## 3. 步骤
@@ -61,7 +61,7 @@ spring:
 前端请求
     ↓
 Gateway（网关，统一入口、鉴权、限流、路由）
-    ↓（Gateway去Nacos查询服务地址，查询完断开和Nacos连接）
+    ↓（Gateway 订阅 Nacos 并在本地缓存实例列表，请求时从缓存里选实例）
 Nacos【注册中心】：返回order-service的实例IP端口（**不转发请求**）
     ↓（Gateway拿到地址，转发http包）
 order-service微服务
@@ -180,7 +180,7 @@ flowchart LR
 | 正常调用 | 200 + 业务 data；三服务日志贯通 |
 | 停 user | order 快速失败/fallback，不无限堵塞 |
 | 停 order | Gateway 对该路由 503 或等价 |
-| 错 Token/未登录 | 按你在 Gateway 或服务内的安全策略返回 401（见 Boot 安全篇） |
+| 错 Token/未登录 | 按你在 Gateway 或服务内的安全策略返回 401（见 [[01-登录与JWT]]） |
 | 配置 | 无密钥进 Git |
 
 ## 6. 小结

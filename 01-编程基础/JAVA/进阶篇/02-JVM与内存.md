@@ -128,7 +128,7 @@ flowchart TB
     end
     subgraph 线程共享
         Heap["堆：对象 / 数组，GC 主区域"]
-        Meta["方法区 / 元空间：类信息 / 常量 / 静态变量"]
+        Meta["方法区 / 元空间：类元信息 / 运行时常量池"]
     end
     Direct["直接内存：堆外 NIO"]
 ```
@@ -145,7 +145,7 @@ flowchart TB
 ## 3. 线程共享
 
 - **堆**：对象实例、数组；**GC 主战场**。`-Xms` / `-Xmx` 管这里。最常见：`java.lang.OutOfMemoryError: Java heap space`（堆不够，或集合只增不减等泄漏）。
-- **方法区 / 元空间**：类信息、运行时常量池、静态变量等。JDK 8 起 **Metaspace** 在本地内存，不再和堆绑死。类过多（动态生成、热部署）→ Metaspace OOM。
+- **方法区 / 元空间**：类元信息、运行时常量池等（HotSpot JDK 8 起静态变量随 `Class` 对象放在堆里）。JDK 8 起 **Metaspace** 在本地内存，不再和堆绑死。类过多（动态生成、热部署）→ Metaspace OOM。
 
 ## 4. 直接内存
 
@@ -162,7 +162,7 @@ NIO 等使用的堆外内存，不计入 `-Xmx`，但吃本机内存。OOM 时�
 
 堆怎么回收、Dump 怎么看，见下一篇。
 
-## 6.部份信息示例：
+## 6.部分信息示例：
 ```java
 class Demo{
     int a;        // 实例成员变量（非static）
@@ -174,8 +174,8 @@ class Demo{
 }
 ```
 1. a在堆，因为 a是Demo内的一部分，和Demo对象存储在堆
-2. b 在方法区 (元空间)： `static`静态变量**不属于任何对象实例，属于 Demo 这个类本身**。
-	1. 类的元信息存放在方法区，所以静态变量 b 放在方法区
+2. b 在堆（逻辑上常归到“方法区”）：`static` 静态变量**不属于任何对象实例，属于 Demo 这个类本身**。
+	1. HotSpot JDK 8 起，静态变量随 `Demo.class` 对象存放在堆；元空间只放类元信息
 	2. 不管你有没有 new Demo 对象，b 都存在。就算不创建任何 Demo 实例，b 也存在。
 3. c：**虚拟机栈（main 方法局部变量）**：c 是 main 方法内部的局部变量，基本类型，值直接存在栈帧的局部变量表。
 
@@ -243,7 +243,7 @@ flowchart TD
 | 工具 | 用途 |
 |------|------|
 | `jstack <pid>` | 线程栈：死锁、阻塞、大量 WAITING |
-| `jmap -heap <pid>` | 堆概要 |
+| `jhsdb jmap --heap --pid <pid>`（JDK 9 起） | 堆概要 |
 | `jmap -dump:format=b,file=heap.hprof <pid>` | 堆 Dump |
 | `jstat -gc <pid> 1000` | 每秒 GC 统计 |
 

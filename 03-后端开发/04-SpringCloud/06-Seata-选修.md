@@ -47,11 +47,13 @@ sequenceDiagram
   TM->>TC: 开启全局事务，拿 XID
   Note over TM,RM2: 一阶段：各分支本地提交
   TM->>RM1: 本地 SQL（带 XID）
-  RM1->>RM1: 记 undo_log + 本地提交
+  RM1->>RM1: 执行 SQL、记 undo_log（未提交）
   RM1->>TC: 注册分支、申请全局锁
+  RM1->>RM1: 本地提交
   TM->>RM2: Feign 调用，XID 随请求头传递
-  RM2->>RM2: 记 undo_log + 本地提交
+  RM2->>RM2: 执行 SQL、记 undo_log（未提交）
   RM2->>TC: 注册分支、申请全局锁
+  RM2->>RM2: 本地提交
   alt 全部成功
     TM->>TC: 全局提交
     TC-->>RM1: 二阶段提交：异步删 undo_log

@@ -98,14 +98,20 @@ Boot 在存在 `MessageConverter` Bean 时，会用于 `RabbitTemplate` 与监�
 
 # 6. 发送（Service）
 
+消息体单独放一个文件 `WelcomeMessage.java`：
+
+```java
+package com.example.demo.service;
+
+public record WelcomeMessage(Long userId, String email) {}
+```
+
 ```java
 package com.example.demo.service;
 
 import com.example.demo.config.AmqpConfig;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
-
-public record WelcomeMessage(Long userId, String email) {}
 
 @Service
 public class WelcomePublisher {
