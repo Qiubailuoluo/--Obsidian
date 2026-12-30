@@ -20,13 +20,13 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public Result<UserVO> get(@PathVariable Long id) {
-        return Result.ok(userService.getById(id));
+    public ApiResponse<UserResponse> get(@PathVariable Long id) {
+        return ApiResponse.success(userService.getById(id));
     }
 
     @PostMapping
-    public Result<Long> create(@Valid @RequestBody CreateUserDTO dto) {
-        return Result.ok(userService.create(dto));
+    public ApiResponse<Long> create(@Valid @RequestBody CreateUserRequest dto) {
+        return ApiResponse.success(userService.create(dto));
     }
 }
 ```
@@ -43,18 +43,18 @@ public class UserController {
 
 构造器注入优先（与 Spring 章「容器与 Bean」一致）；本篇示例已用构造器。
 
-# 3. DTO / VO / Entity
+# 3. Request / Response / Entity
 
-| 类型     | 方向  | 说明                      |
-| ------ | --- | ----------------------- |
-| DTO    | 入参  | 创建/更新等请求体，带校验注解         |
-| VO     | 出参  | 给前端的视图模型，可裁剪字段          |
-| Entity | 内   | 与数据库表结构对应，一般不直接当 API 契约 |
+| 类型 | 方向 | 说明 |
+|------|------|------|
+| Request | 入参 | 创建/更新等请求体，带校验注解 |
+| Response | 出参 | 给前端的视图模型，可裁剪字段 |
+| Entity | 内 | 与数据库表结构对应，一般不直接当 API 契约 |
 
-不要把 Entity 直接暴露为 `@RequestBody` / 返回值（除非极简原型且你接受耦合）。
+其他项目里常把入参叫 DTO、出参叫 VO，意思相同。不要把 Entity 直接暴露为 `@RequestBody` / 返回值（除非极简原型且你接受耦合）。
 
 ```java
-public class CreateUserDTO {
+public class CreateUserRequest {
     @NotBlank
     private String name;
     @Email
@@ -67,17 +67,16 @@ public class CreateUserDTO {
 
 # 4. 统一返回
 
-团队内定一种包装即可：`code` + `message` + `data`。
+包装为 `code` + `message` + `data`，`code` 用字符串，同时配合 HTTP 状态码。
 
 ```java
-// 字段与静态工厂；成功 code=0，失败带业务码
-public record Result<T>(int code, String message, T data) {
-    public static <T> Result<T> ok(T data) { return new Result<>(0, "ok", data); }
-    public static Result<Void> fail(int code, String message) { return new Result<>(code, message, null); }
+public record ApiResponse<T>(String code, String message, T data) {
+    public static <T> ApiResponse<T> success(T data) { return new ApiResponse<>("SUCCESS", "ok", data); }
+    public static ApiResponse<Void> fail(String code, String message) { return new ApiResponse<>(code, message, null); }
 }
 ```
 
-本专栏示例采用「业务码在 body，成功 HTTP 200」；4xx/5xx 是否并用需在项目内统一。
+HTTP 状态表示结果类别（200 / 201 / 400 / 401 / 403 / 404 / 409 / 500），业务码表示具体失败原因。有的项目一律返回 200、只看数字 `code`，看到能认出来即可。
 
 # 5. 全局异常（最小版）
 
@@ -87,30 +86,31 @@ public class GlobalExceptionHandler {
 
     // 不单独处理时，校验异常会落进下面的 Exception 兜底，变成 500
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public Result<Void> onValid(MethodArgumentNotValidException ex) {
-        return Result.fail(400, ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage());
+    public ResponseEntity<ApiResponse<Void>> onValid(MethodArgumentNotValidException ex) {
+        String msg = ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
+        return ResponseEntity.badRequest().body(ApiResponse.fail("INVALID_ARGUMENT", msg));
     }
 
-    @ExceptionHandler(BizException.class)
-    public Result<Void> onBiz(BizException ex) {
-        return Result.fail(ex.getCode(), ex.getMessage());
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ApiResponse<Void>> onBusiness(BusinessException ex) {
+        return ResponseEntity.status(ex.getStatus()).body(ApiResponse.fail(ex.getCode(), ex.getMessage()));
     }
 
     // 兜底：日志打完整栈，对外勿回显内部细节
     @ExceptionHandler(Exception.class)
-    public Result<Void> onOther(Exception ex) {
-        return Result.fail(500, "internal error");
+    public ResponseEntity<ApiResponse<Void>> onOther(Exception ex) {
+        return ResponseEntity.internalServerError().body(ApiResponse.fail("INTERNAL_ERROR", "服务异常"));
     }
 }
 ```
 
-`BizException` 自建：带 `code` + `message`，在 Service 里抛出。错误码枚举、日志、`ProblemDetail` 等完整落法 → [[03-后端开发/00-索引|03-后端开发]]（「全局异常处理」主题）。异常如何被 MVC 接住 → Spring 章「SpringMVC 机制」。
+`BusinessException` 自建，带 `status` + `code` + `message`，在 Service 里抛出。完整落法见 [[02-全局异常处理]]。异常如何被 MVC 接住 → Spring 章「SpringMVC 机制」。
 
 # 6. 验证
 
-1. `POST /api/users`，body 缺 `name` → 走进校验异常处理，返回 `code=400`。  
-2. `GET /api/users/{id}` 存在/不存在 → Service 抛 `BizException` 或返回空的策略与前端约定一致。  
-3. 成功路径返回 `Result` 且 `data` 为 VO。
+1. `POST /api/users`，body 缺 `name` → HTTP 400，`code=INVALID_ARGUMENT`。  
+2. `GET /api/users/{id}` 不存在 → Service 抛 `BusinessException`，HTTP 404。  
+3. 成功路径返回 `ApiResponse` 且 `data` 为 Response 对象。
 
 # 7. 小结
 

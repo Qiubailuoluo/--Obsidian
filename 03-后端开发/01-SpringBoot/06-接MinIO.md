@@ -171,8 +171,8 @@ public class FileController {
     }
 
     @PostMapping("/upload")
-    public Result<String> upload(@RequestParam("file") MultipartFile file) throws Exception {
-        return Result.ok(storage.upload(file));
+    public ApiResponse<String> upload(@RequestParam("file") MultipartFile file) throws Exception {
+        return ApiResponse.success(storage.upload(file));
     }
 }
 ```

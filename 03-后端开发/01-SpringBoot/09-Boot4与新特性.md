@@ -112,11 +112,11 @@ spring:
 public class UserController {
 
     @GetMapping(path = "/{id}", version = "1.0")
-    public Result<UserVO> getV1(@PathVariable Long id) { … }
+    public ApiResponse<UserResponse> getV1(@PathVariable Long id) { … }
 
     // "1.1+" 表示 1.1 及以后版本都走这个方法
     @GetMapping(path = "/{id}", version = "1.1+")
-    public Result<UserDetailVO> getV2(@PathVariable Long id) { … }
+    public ApiResponse<UserDetailResponse> getV2(@PathVariable Long id) { … }
 }
 ```
 
@@ -133,7 +133,7 @@ import org.jspecify.annotations.NullMarked;
 ```
 
 ```java
-public @Nullable UserVO findByName(String name) { … }
+public @Nullable UserResponse findByName(String name) { … }
 ```
 
 Spring 自身 API 已全量标注；配合 IDE 或 NullAway，`null` 问题提前到编译期。业务代码可逐包启用，不强制。
@@ -204,7 +204,7 @@ java -XX:SharedArchiveFile=app.jsa -jar app.jar
 @HttpExchange("/api/users")
 public interface UserApi {
     @GetExchange("/{id}")
-    Result<UserVO> getById(@PathVariable Long id);
+    ApiResponse<UserResponse> getById(@PathVariable Long id);
 }
 ```
 

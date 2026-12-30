@@ -76,7 +76,7 @@ public class OpLogAspect {
 ```java
 @OpLog(module = "order", action = "create")
 @Transactional(rollbackFor = Exception.class)
-public Long create(CreateOrderDTO dto) { … }
+public Long create(CreateOrderRequest dto) { … }
 ```
 
 ## 4. 自检

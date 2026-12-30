@@ -87,7 +87,7 @@ public class UserController {
 
     @Operation(summary = "按 id 查询")
     @GetMapping("/{id}")
-    public Result<UserVO> get(@PathVariable Long id) { … }
+    public ApiResponse<UserResponse> get(@PathVariable Long id) { … }
 }
 ```
 

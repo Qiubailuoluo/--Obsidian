@@ -16,7 +16,7 @@ HTTP
  → HandlerAdapter（调用 Controller 方法）
  → 参数解析（@PathVariable / @RequestBody…）→ 校验（@Valid）
  → Controller 方法
- → 返回值处理（@ResponseBody / Result → JSON）
+ → 返回值处理（@ResponseBody / ApiResponse → JSON）
  → 若抛错 → @ExceptionHandler / @ControllerAdvice
 ```
 
@@ -53,8 +53,8 @@ sequenceDiagram
   AR->>MC: JSON → DTO（Jackson）
   AR-->>HA: 参数（@Valid 在此校验）
   HA->>Ctl: 调方法
-  Ctl-->>HA: 返回 Result
-  HA->>MC: Result → JSON 写响应
+  Ctl-->>HA: 返回 ApiResponse
+  HA->>MC: ApiResponse → JSON 写响应
   DS->>I: postHandle / afterCompletion
   alt 任一步抛异常
     DS->>ER: 交给 @ExceptionHandler / @ControllerAdvice
@@ -82,7 +82,7 @@ Filter 属于 Servlet 容器，在 DispatcherServlet **之前**，它抛的异�
 |------------------|--------------|
 | `@GetMapping("/api/users/{id}")` | Mapping 登记 |
 | `@RequestBody` + `@Valid` | 进方法前：解析 + 校验 |
-| `Result` / `UserVO` | 返回值处理成 JSON |
+| `ApiResponse` / `UserResponse` | 返回值处理成 JSON |
 | `GlobalExceptionHandler` | 异常出口 |
 
 内嵌 Tomcat：Boot 把容器和 DispatcherServlet 接好；进程模型细节可后读，主线不堵在这里。

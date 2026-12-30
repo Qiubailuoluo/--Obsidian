@@ -25,7 +25,7 @@ public class OrderApplication { … }
 public interface UserClient {
 
     @GetMapping("/api/users/{id}")
-    Result<UserVO> getById(@PathVariable("id") Long id);
+    ApiResponse<UserResponse> getById(@PathVariable("id") Long id);
 }
 ```
 
@@ -60,7 +60,7 @@ sequenceDiagram
   LB-->>P: ip:port
   P->>U: HTTP GET /api/users/42（超时按配置）
   U-->>P: JSON
-  P-->>S: 解码成 Result<UserVO>
+  P-->>S: 解码成 ApiResponse<UserResponse>
 ```
 
 入口侧（Gateway → order）的完整链路图见 [[03-Gateway与调用链#Gateway|Gateway]]。
@@ -87,7 +87,7 @@ Spring Cloud OpenFeign 官方已宣布**功能冻结**（feature-complete）：�
 @HttpExchange("/api/users")
 public interface UserApi {
     @GetExchange("/{id}")
-    Result<UserVO> getById(@PathVariable Long id);
+    ApiResponse<UserResponse> getById(@PathVariable Long id);
 }
 ```
 

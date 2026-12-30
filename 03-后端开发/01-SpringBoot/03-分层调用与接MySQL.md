@@ -25,17 +25,17 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserVO getById(Long id) {
+    public UserResponse getById(Long id) {
         UserEntity entity = userMapper.selectById(id);
         if (entity == null) {
-            throw new BizException(404, "user not found");
+            throw new BusinessException(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "用户不存在");
         }
         return toVO(entity);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Long create(CreateUserDTO dto) {
+    public Long create(CreateUserRequest dto) {
         UserEntity entity = toEntity(dto);
         userMapper.insert(entity);
         return entity.getId();
@@ -170,7 +170,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Long create(CreateUserDTO dto) {
+    public Long create(CreateUserRequest dto) {
         UserEntity e = new UserEntity();
         e.setName(dto.getName());
         e.setEmail(dto.getEmail());

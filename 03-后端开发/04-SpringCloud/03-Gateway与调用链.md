@@ -90,7 +90,7 @@ sequenceDiagram
   F->>LB: 解析 user-service
   LB-->>F: 选中一台（同样走 Nacos 实例缓存）
   F->>U: HTTP GET /api/users/42
-  U-->>F: Result<UserVO>
+  U-->>F: ApiResponse<UserResponse>
   F-->>O: 反序列化结果
   O-->>GW: 响应
   GW-->>C: 响应

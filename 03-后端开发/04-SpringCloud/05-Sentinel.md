@@ -22,11 +22,11 @@
 
 ```java
 @SentinelResource(value = "getUser", fallback = "getUserFallback")
-public UserVO getUser(Long id) { … }
+public UserResponse getUser(Long id) { … }
 
-public UserVO getUserFallback(Long id, Throwable ex) {
+public UserResponse getUserFallback(Long id, Throwable ex) {
     // 返回兜底，勿再调同一下游形成环
-    return UserVO.degraded();
+    return UserResponse.degraded();
 }
 ```
 

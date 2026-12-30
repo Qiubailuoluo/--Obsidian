@@ -151,8 +151,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public Result<LoginVO> login(@Valid @RequestBody LoginDTO dto) {
-        return Result.ok(authService.login(dto.getUsername(), dto.getPassword()));
+    public ApiResponse<LoginResponse> login(@Valid @RequestBody LoginRequest dto) {
+        return ApiResponse.success(authService.login(dto.getUsername(), dto.getPassword()));
     }
 }
 ```
@@ -169,12 +169,12 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    public LoginVO login(String username, String rawPassword) {
+    public LoginResponse login(String username, String rawPassword) {
         UserEntity user = userMapper.findByUsername(username);
         if (user == null || !encoder.matches(rawPassword, user.getPasswordHash())) {
-            throw new BizException(40100, "用户名或密码错误");
+            throw new BusinessException(HttpStatus.UNAUTHORIZED, "BAD_CREDENTIALS", "用户名或密码错误");
         }
-        return new LoginVO(jwtService.createToken(user.getId()), user.getId());
+        return new LoginResponse(jwtService.createToken(user.getId()), user.getId());
     }
 }
 ```
