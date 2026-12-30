@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本地存</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「网址与本地存」。写下名字 → 保存 → 刷新页面，名字还应在。这是本机浏览器里的小仓库，不是服务器。</p>
+  <h1>当前网址和本地存</h1>
+  <p id="url"></p>
+  <input id="name" placeholder="写个名字" />
+  <button type="button" id="save">保存</button>
+  <p id="out"></p>
+  <script>
+    document.getElementById("url").textContent = "当前地址：" + location.href;
+    const input = document.getElementById("name");
+    const out = document.getElementById("out");
+    const saved = localStorage.getItem("demo-name");
+    if (saved) {
+      input.value = saved;
+      out.textContent = "上次保存：" + saved;
+    }
+    document.getElementById("save").onclick = function () {
+      localStorage.setItem("demo-name", input.value);
+      out.textContent = "已保存：" + input.value;
+    };
+  </script>
+</body>
+</html>

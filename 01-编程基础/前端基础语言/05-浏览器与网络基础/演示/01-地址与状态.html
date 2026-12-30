@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地址与状态</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「方法与状态码」。对照表格认数字。下面是拆开的示意地址，不是真请求。</p>
+  <h1>一次请求先看什么</h1>
+  <p class="box"><code>https://例.com/api/users?id=1</code></p>
+  <table>
+    <tr><th>段</th><th>描述</th></tr>
+    <tr><td>https</td><td>怎么传（带加密的网页协议）</td></tr>
+    <tr><td>例.com</td><td>哪台机器（域名）</td></tr>
+    <tr><td>/api/users</td><td>哪条路径</td></tr>
+    <tr><td>?id=1</td><td>查询参数</td></tr>
+  </table>
+  <table>
+    <tr><th>状态码</th><th>描述</th></tr>
+    <tr><td>200</td><td>成功</td></tr>
+    <tr><td>304</td><td>用缓存，没变</td></tr>
+    <tr><td>401 / 403</td><td>没登录 / 没权限</td></tr>
+    <tr><td>404</td><td>没有这个地址</td></tr>
+    <tr><td>500</td><td>服务器自己出错</td></tr>
+  </table>
+</body>
+</html>

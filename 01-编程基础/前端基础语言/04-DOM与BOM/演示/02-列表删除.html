@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>删除</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「点击」。点某一行的「删」，整行消失。监听只绑在列表上一次。</p>
+  <h1>父亲上听一次</h1>
+  <ul id="list">
+    <li>HTML <button class="del" type="button">删</button></li>
+    <li>CSS <button class="del" type="button">删</button></li>
+    <li>JS <button class="del" type="button">删</button></li>
+  </ul>
+  <script>
+    document.querySelector("#list").addEventListener("click", function (e) {
+      const btn = e.target.closest(".del");
+      if (!btn) return;
+      btn.closest("li").remove();
+    });
+  </script>
+</body>
+</html>

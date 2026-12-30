@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>计数</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「变量与函数」。点按钮，数字应加 1。</p>
+  <h1>会算的脚本</h1>
+  <button type="button" id="btn">点我</button>
+  <p id="out">0</p>
+  <script>
+    let n = 0;
+    const out = document.getElementById("out");
+    document.getElementById("btn").onclick = function () {
+      n = n + 1;
+      out.textContent = n;
+    };
+  </script>
+</body>
+</html>

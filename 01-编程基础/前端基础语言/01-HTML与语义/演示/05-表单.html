@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>表单</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「表单」。点「邮箱」应聚焦。点注册只弹窗。</p>
+  <h1>注册（示意）</h1>
+  <form action="#" method="post" id="demo-form">
+    <label for="email">邮箱</label>
+    <input id="email" name="email" type="email" required />
+
+    <label for="pwd">密码</label>
+    <input id="pwd" name="password" type="password" minlength="8" required />
+
+    <label for="age">年龄</label>
+    <input id="age" name="age" type="number" min="1" max="120" />
+
+    <label for="join">加入日</label>
+    <input id="join" name="join" type="date" />
+
+    <fieldset>
+      <legend>通知</legend>
+      <div class="row-inline">
+        <label><input type="radio" name="plan" value="free" checked /> 免费</label>
+        <label><input type="radio" name="plan" value="pro" /> Pro</label>
+      </div>
+    </fieldset>
+
+    <label class="row-inline">
+      <input type="checkbox" name="agree" value="1" required /> 同意协议
+    </label>
+
+    <label for="city">城市</label>
+    <select id="city" name="city">
+      <option value="">请选择</option>
+      <option value="sh">上海</option>
+      <option value="bj">北京</option>
+    </select>
+
+    <label for="bio">简介</label>
+    <textarea id="bio" name="bio" rows="4" maxlength="500" placeholder="最多 500 字"></textarea>
+
+    <input type="hidden" name="from" value="demo" />
+
+    <button type="submit">注册</button>
+    <button type="reset">重置</button>
+  </form>
+  <script>
+    document.getElementById("demo-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("本地演示，没有提交到服务器。");
+    });
+  </script>
+</body>
+</html>

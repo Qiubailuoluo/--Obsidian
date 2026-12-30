@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>区块</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「区块与语义」。灰框是 div 盒子，黄底是 span。</p>
+  <header>
+    <h1>区块示意</h1>
+    <nav><a href="#main">主文</a></nav>
+  </header>
+  <main id="main">
+    <article>
+      <h2>一篇可独立看的文章</h2>
+      <section>
+        <h3>一节</h3>
+        <p>这句话后面跟着 <span class="mark">行内标记</span>，没有换行。</p>
+      </section>
+      <div class="box">这是没有语义的 div，只为了圈一块。</div>
+    </article>
+    <aside>
+      <p>侧栏：补充说明。</p>
+    </aside>
+  </main>
+  <footer>页脚</footer>
+</body>
+</html>

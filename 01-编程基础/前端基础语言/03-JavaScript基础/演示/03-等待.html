@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>等待</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「等一等」。点按钮后先立刻出现「开始」，约 1 秒后变成「到了」。不连网。</p>
+  <h1>先做完眼前的，再做等着的</h1>
+  <button type="button" id="btn">等 1 秒</button>
+  <p id="out">还没点</p>
+  <script>
+    const out = document.getElementById("out");
+    document.getElementById("btn").onclick = async function () {
+      out.textContent = "开始（同步已经走完）";
+      await new Promise(function (ok) {
+        setTimeout(ok, 1000);
+      });
+      out.textContent = "到了（await 后面的代码）";
+    };
+  </script>
+</body>
+</html>

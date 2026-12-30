@@ -1,0 +1,13 @@
+body {
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 0 16px 48px;
+  color: #0f172a;
+  line-height: 1.5;
+}
+.hint { font-size: 0.875rem; color: #64748b; margin-bottom: 20px; }
+button { font: inherit; padding: 4px 10px; margin-left: 8px; cursor: pointer; }
+.active { background: #fef08a; }
+#list { padding-left: 20px; }
+#out { margin-top: 12px; padding: 10px; background: #f1f5f9; border-radius: 6px; }

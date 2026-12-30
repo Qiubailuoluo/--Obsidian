@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>对象</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「对象与数组」。点按钮后两行分数都会变成 2。</p>
+  <h1>两个名字同一份数据</h1>
+  <button type="button" id="btn">把 b 的分数改成 2</button>
+  <p id="out"></p>
+  <script>
+    const a = { score: 1 };
+    const b = a;
+    const out = document.getElementById("out");
+    function show() {
+      out.textContent = "a.score=" + a.score + "，b.score=" + b.score;
+    }
+    show();
+    document.getElementById("btn").onclick = function () {
+      b.score = 2;
+      show();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TS 对照</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「类型长什么样」。浏览器只跑下面的 JS。同夹 <code>greet.ts</code> 是给人看的类型写法，双击它不会当网页跑。</p>
+  <h1>编译之后还是 JS</h1>
+  <p id="out"></p>
+  <script>
+    function greet(name) {
+      return "你好，" + name;
+    }
+    document.getElementById("out").textContent = greet("学员");
+  </script>
+</body>
+</html>

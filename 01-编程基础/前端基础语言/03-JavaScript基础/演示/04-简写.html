@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简写</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「模块与简写」。点按钮，下面四行依次出现结果。不连网；import / export 要在 Vite 项目里才跑得起来，这里不演示。</p>
+  <h1>拆开、拼起、问一声、给默认</h1>
+  <button type="button" id="btn">跑一遍</button>
+  <pre id="out">还没点</pre>
+  <script>
+    document.getElementById("btn").onclick = function () {
+      const user = { name: "小明", age: 18, address: null };
+
+      // 拆开：从对象里按名字取出两个值
+      const { name, age } = user;
+
+      // 拼起：复制一份再改，原来的 user 不变
+      const older = { ...user, age: age + 1 };
+
+      // 问一声：address 是 null，?. 不报错，直接得到 undefined
+      const city = user.address?.city;
+
+      // 给默认：左边是 null / undefined 才用右边
+      const shown = city ?? "未填写";
+
+      document.getElementById("out").textContent = [
+        "拆开：" + name + "，" + age,
+        "拼起：原来 " + user.age + "，新的 " + older.age,
+        "问一声：" + city,
+        "给默认：" + shown,
+      ].join("\n");
+    };
+  </script>
+</body>
+</html>

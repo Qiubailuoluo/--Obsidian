@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>改字</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「找节点」。点按钮：第一项变黄，文字变成「已点」。</p>
+  <h1>找节点、改字、加 class</h1>
+  <ul id="list">
+    <li>第一项</li>
+    <li>第二项</li>
+  </ul>
+  <button type="button" id="btn">改第一项</button>
+  <script>
+    document.getElementById("btn").onclick = function () {
+      const first = document.querySelector("#list li");
+      first.textContent = "已点";
+      first.classList.add("active");
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+:root { --border: #cbd5e1; --head: #f1f5f9; }
+body {
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 0 16px 48px;
+  color: #0f172a;
+  line-height: 1.5;
+}
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.05rem; }
+.hint { font-size: 0.875rem; color: #64748b; margin-bottom: 24px; }
+nav a { margin-right: 12px; }
+footer { margin-top: 32px; color: #64748b; font-size: 0.875rem; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 24px;
+}
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0 0 10px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+}
+th { background: var(--head); }
+form label { display: block; margin-top: 14px; font-weight: 500; }
+form input, form select, form textarea {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-sizing: border-box;
+  font: inherit;
+}
+fieldset {
+  margin-top: 18px;
+  padding: 12px 16px;
+  max-width: 400px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+legend { font-weight: 600; padding: 0 6px; }
+.row-inline label { display: inline; font-weight: normal; margin-right: 12px; }
+.row-inline input { display: inline; width: auto; margin-right: 4px; }
+button {
+  margin-top: 18px;
+  margin-right: 10px;
+  padding: 10px 18px;
+  font: inherit;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: #fff;
+}
+button[type="submit"] { background: #2563eb; color: #fff; border-color: #2563eb; }
+pre {
+  background: #f1f5f9;
+  padding: 12px;
+  overflow: auto;
+  font-size: 0.9rem;
+}
+blockquote {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-left: 4px solid #2563eb;
+  color: #334155;
+}
+dl dt { font-weight: 600; margin-top: 10px; }
+dl dd { margin: 4px 0 0 16px; }
+.box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+.mark { background: #fef08a; padding: 0 4px; }
+aside { margin-top: 24px; color: #64748b; font-size: 0.9rem; }

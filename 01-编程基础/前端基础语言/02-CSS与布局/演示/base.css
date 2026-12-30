@@ -1,0 +1,69 @@
+body {
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 0 16px 48px;
+  color: #0f172a;
+  line-height: 1.5;
+}
+.hint { font-size: 0.875rem; color: #64748b; margin-bottom: 20px; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.05rem; }
+.tip { color: #2563eb; font-size: 16px; }
+#app { font-weight: 700; }
+.card {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 16px;
+  border: 4px solid #3b82f6;
+  background: #eff6ff;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+.card.wide { box-sizing: content-box; background: #fef3c7; border-color: #d97706; }
+
+/* 四层示意图：颜色和笔记里的 svg 一致 */
+.layers {
+  background: #fef9c3;
+  border: 1.5px dashed #ca8a04;
+  padding: 16px;
+  margin: 16px 0 28px;
+}
+.layers .border-ring {
+  background: #93c5fd;
+  border: 10px solid #1d4ed8;
+  padding: 16px;
+}
+.layers .pad {
+  background: #bbf7d0;
+  padding: 20px;
+}
+.layers .content {
+  background: #dbeafe;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid #64748b;
+}
+.layers .cap { font-size: 0.8rem; color: #475569; margin: 0 0 8px; }
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+}
+.row a { color: #2563eb; }
+.page {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  min-height: 120px;
+}
+.page .side { background: #ede9fe; padding: 10px; border-radius: 6px; }
+.page .main { background: #f1f5f9; padding: 10px; border-radius: 6px; }
+@media (max-width: 520px) {
+  .page { grid-template-columns: 1fr; }
+}

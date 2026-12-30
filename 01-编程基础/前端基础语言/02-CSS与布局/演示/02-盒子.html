@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>盒子</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「盒模型」。先看四层颜色，再看下面两个都写了 width:200px 的盒子（黄的更宽）。</p>
+  <h1>从外到里：空白 → 边 → 垫 → 内容</h1>
+  <div class="layers">
+    <p class="cap">虚线黄底＝外边距 margin</p>
+    <div class="border-ring">
+      <p class="cap">蓝粗线＝边框 border</p>
+      <div class="pad">
+        <p class="cap">绿区＝内边距 padding</p>
+        <div class="content">内容（字、图）</div>
+      </div>
+    </div>
+  </div>
+  <h2>同写 200px，算法不同</h2>
+  <div class="card">border-box：200 包含边框和内边距</div>
+  <div class="card wide">content-box：200 只算文字区，边框再往外加</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>表格</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「表格」。第二张表演示跨列。</p>
+  <h1>季度统计</h1>
+  <table>
+    <caption>2024 年 1～2 月</caption>
+    <thead>
+      <tr>
+        <th scope="col">月份</th>
+        <th scope="col">销售额</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 月</td><td>100</td></tr>
+      <tr><td>2 月</td><td>140</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <caption>跨列</caption>
+    <tbody>
+      <tr>
+        <th colspan="2">全年合计</th>
+      </tr>
+      <tr>
+        <td>金额</td>
+        <td>240</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

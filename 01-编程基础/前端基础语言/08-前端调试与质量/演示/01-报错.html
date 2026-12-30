@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>报错</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「控制台与网络」。先按 F12 打开开发者工具，再点按钮。Console 应出现一行字，再点第二个按钮应出现红色报错。</p>
+  <h1>先看 Console</h1>
+  <button type="button" id="log">打印一行</button>
+  <button type="button" id="boom">故意报错</button>
+  <script>
+    document.getElementById("log").onclick = function () {
+      console.log("这是我打的日志");
+    };
+    document.getElementById("boom").onclick = function () {
+      throw new Error("演示用错误，看文件名和行号");
+    };
+  </script>
+</body>
+</html>

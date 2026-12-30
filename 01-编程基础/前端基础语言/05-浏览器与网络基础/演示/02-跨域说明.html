@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨域</title>
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <p class="hint">对应笔记「跨域与缓存」。本页不发起真请求（本地打开 html 很容易被拦，容易误以为代码写错）。</p>
+  <h1>页面地址和接口地址不是一家</h1>
+  <p>页面：<code>http://localhost:5173</code></p>
+  <p>接口：<code>http://localhost:8080/api/profile</code></p>
+  <p>端口不同，浏览器当作「跨域」，可能拦住。控制台里出现 CORS 三个字母，先查后端是否允许这个页面来源，不是先改 <code>===</code>。</p>
+  <p>开发者工具 <strong>Network</strong>：点一条请求，看状态码、地址、回包正文。比猜代码快。</p>
+</body>
+</html>
