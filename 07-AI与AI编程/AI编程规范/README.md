@@ -61,7 +61,7 @@
 ## 目录
 
 ```
-07-AI编程规范/
+AI编程规范/
 ├── skills/        Skill 本体（可原生安装的部分，扁平结构，目录名 = name）
 │   └── _template/ 新建 Skill 的模板（不会被安装）
 ├── templates/     可选：放进业务项目的 AGENTS.md、Cursor 规则模板
