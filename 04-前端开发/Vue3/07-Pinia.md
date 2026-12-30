@@ -107,5 +107,5 @@ user.setSession("qiu", "…");
 - 按域拆 store；解构 state 用 `storeToRefs`  
 - 逻辑复杂、要复用 composable 时用 Setup Store  
 
-下一章：[[04-前端开发/00-索引|04-前端开发]]  
-返回：[[06-Vue-Router|06-Vue-Router]]
+下一篇：[[08-包管理|包管理]]  
+返回：[[06-Vue-Router|Vue Router]]

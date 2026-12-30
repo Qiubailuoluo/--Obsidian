@@ -51,6 +51,10 @@ spring:
                 - Path=/api/users/**
               filters:
                 - StripPrefix=0
+            - id: order-service
+              uri: lb://order-service
+              predicates:
+                - Path=/api/order/**
 ```
 
 2025.0 起属性前缀为 `spring.cloud.gateway.server.webflux.*`；旧前缀 `spring.cloud.gateway.*` 已弃用，过渡期可引 `spring-boot-properties-migrator` 兼容并在启动日志里列出待改项。`lb://` 表示经负载均衡解析服务名。鉴权 Filter、统一 401 策略与 [[01-登录与JWT|01-登录与JWT]] 分工：Gateway 做入口校验，服务内仍可做资源级校验。
@@ -101,11 +105,11 @@ sequenceDiagram
 1. **前端 / 客户端发起 HTTP 请求** 例如：`http://gateway的ip:9999/api/order/list` 请求**直接打到 Gateway**（Gateway 是整个微服务集群的入口，统一网关）
 
 
-2. **Gateway 收到请求** Gateway 里面配置了路由规则：`/api/order/**` 转发到 `order-service` 这个服务名（Gateway 不知道 order-service 实例在哪，**它要去 Nacos 拉取服务实例列表）**
+2. **Gateway 收到请求** Gateway 里面配置了路由规则：`/api/order/**` 转发到 `order-service` 这个服务名（Gateway 不知道 order-service 实例在哪，实例列表来自 Nacos）**
 
 
-3. **Gateway 调用 Nacos（服务注册中心）查询** Gateway 问 Nacos：`order-service` 有哪些可用实例（IP + 端口） Nacos 返回实例清单，然后 Gateway 用**负载均衡（Spring Cloud LoadBalancer；Ribbon 已移除）**选其中一台实例。
-	1. 重点：**请求数据包不会发给 Nacos！Nacos 只返回地址信息，请求继续转发给选中的微服务**
+3. **Gateway 从本地缓存选实例** Gateway 事先订阅 Nacos，`order-service` 的可用实例（IP + 端口）缓存在本地，变化时更新；请求到达时用**负载均衡（Spring Cloud LoadBalancer；Ribbon 已移除）**选其中一台。
+	1. 重点：**请求数据包不会发给 Nacos！Nacos 只提供地址信息，请求由 Gateway 转发给选中的微服务**
 
 
 4. **Gateway 转发请求** Gateway 把 HTTP 请求，转发给选中的 `order-service` 微服务实例
@@ -186,6 +190,6 @@ flowchart LR
 ## 6. 小结
 
 - 主线以本篇为 Cloud 收束。  
-- 跨库强一致需求再看选修 [[06-Seata-选修|07-Seata-选修]]；多数链路用本地事务 + 可靠消息即可。
+- 跨库强一致需求再看选修 [[06-Seata-选修|Seata-选修]]；多数链路用本地事务 + 可靠消息即可。
 
 返回：[[03-后端开发/00-索引|索引]]

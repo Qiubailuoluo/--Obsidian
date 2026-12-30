@@ -1,4 +1,4 @@
-> 上一篇：[[04-接Redis|02-接Redis]]  
+> 上一篇：[[04-接Redis|接Redis]]  
 > 原理 → 中间件 `03-RabbitMQ`。本篇只写接到 Boot。
 
 # 1. 定位
@@ -195,5 +195,5 @@ yaml → ConnectionFactory / RabbitTemplate（自动）
 - 发送放 Service，消费放 Listener，消费失败要有重试或失败处理。  
 - 排障先对队列名、RoutingKey、vhost。  
 
-下一篇：[[06-接MinIO|04-接MinIO]]  
+下一篇：[[06-接MinIO|接MinIO]]  
 返回：[[01-起步与配置|01-起步与配置]]

@@ -129,7 +129,7 @@ action 的主版本（`@v4`、`@v6`）会升级，抄之前到各 action 的仓�
 | 端口与日志核对 | Health check 步骤 |
 | 回滚：拷回上一版 | 用上一个提交 id 的标签重新 `up -d` |
 
-下面的示例工作流没有自动回滚步骤，健康检查失败后要按上表手动处理。
+上面的示例工作流没有自动回滚步骤，健康检查失败后要按上表手动处理。
 
 前端同理：Vue 用 `npm ci && npm run build`，Flutter Web 用 `flutter build web`，产物打进 Nginx 镜像或上传到静态托管。
 
@@ -138,7 +138,7 @@ action 的主版本（`@v4`、`@v6`）会升级，抄之前到各 action 的仓�
 - runner 时区、语言环境和本机不同，依赖本地时间的测试在 CI 上失败。
 - 测试要连 MySQL / Redis：在 job 里用 `services:` 起容器，或用 Testcontainers。
 - 每次都全量下载依赖：忘了 `cache: maven` 或 `cache-from`。
-- 部署 job 失败但镜像已推送：镜像标签不影响线上，修好后重跑 deploy 即可。
+- 部署 job 失败要看停在哪一步：`up -d` 之前失败，线上还是旧版，修好后重跑即可；之后健康检查失败，线上可能已经换成新版，需按上表手动回滚。
 
 # 小结
 

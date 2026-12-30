@@ -1,4 +1,4 @@
-> 上一篇：[[05-接RabbitMQ|03-接RabbitMQ]]  
+> 上一篇：[[05-接RabbitMQ|接RabbitMQ]]  
 > 原理 → 中间件 `04-MinIO`。本篇只写接到 Boot。
 
 # 1. 定位
@@ -207,5 +207,5 @@ yaml → MinioProperties → MinioClient Bean
 - 上传返回 objectKey，下载走预签名或流。  
 - endpoint 带协议、端口分清 API 与控制台。  
 
-下一篇：[[07-接Elasticsearch|05-接Elasticsearch]]  
+下一篇：[[07-接Elasticsearch|接Elasticsearch]]  
 返回：[[01-起步与配置|01-起步与配置]]

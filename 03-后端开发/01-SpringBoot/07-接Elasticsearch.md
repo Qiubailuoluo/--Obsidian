@@ -1,4 +1,4 @@
-> 上一篇：[[06-接MinIO|04-接MinIO]]  
+> 上一篇：[[06-接MinIO|接MinIO]]  
 > 原理 → 中间件 `05-Elasticsearch`。本篇只写接到 Boot。
 
 # 1. 定位
@@ -148,7 +148,7 @@ public class UserSearchService {
 }
 ```
 
-与 MySQL 的节奏：先落库再 `index`；删除用户时 `deleteIndex`。高并发可用 MQ 异步建索引（见 [[05-接RabbitMQ|03-接RabbitMQ]]）。
+与 MySQL 的节奏：先落库再 `index`；删除用户时 `deleteIndex`。高并发可用 MQ 异步建索引（见 [[05-接RabbitMQ|接RabbitMQ]]）。
 
 # 8. 流程
 
@@ -184,5 +184,5 @@ yaml → Elasticsearch 客户端（自动）
 | 主线 | 至少打通 [[03-分层调用与接MySQL#接MySQL\|接MySQL]]；其余按需 |
 | 竖切 | [[03-后端开发/00-索引\|03-后端开发]] |
 
-下一篇：[[08-可观测性|05-可观测性]]  
+下一篇：[[08-可观测性|可观测性]]  
 返回：[[01-起步与配置|01-起步与配置]]

@@ -15,7 +15,7 @@
 | 顺序 | 笔记 |
 |------|------|
 | 1 | [[#Vue-Router\|Vue-Router]] |
-| 2 | [[07-Pinia\|02-Pinia]] |
+| 2 | [[07-Pinia\|Pinia]] |
 
 # Vue-Router
 

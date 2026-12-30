@@ -39,7 +39,7 @@ public void incr() {
 
 **锁升级（了解）**：无竞争 → 偏向锁 → 轻量级锁（CAS 自旋）→ 重量级锁（OS Mutex）。偏向锁在 JDK 15 起默认关闭并废弃，JDK 17 及以后按“无锁 → 轻量级 → 重量级”理解即可。
 
-简单互斥优先 `synchronized`。要超时 / 中断 / 多条件 → 下一篇 Lock 族。
+简单互斥优先 `synchronized`。要超时 / 中断 / 多条件 → 下文 Lock 族。
 
 ## 3. volatile（可见性 · 非互斥）
 
@@ -101,7 +101,7 @@ synchronized (lock) {
 }
 ```
 
-| | `wait/notify` | `Condition`（下一篇） |
+| | `wait/notify` | `Condition`（下文） |
 |--|---------------|------------------------|
 | 配合 | `synchronized` | `Lock` |
 | 等待集 | 每个监视器**一个** | 可多个（如非空 / 非满） |
@@ -130,7 +130,7 @@ CompletableFuture.supplyAsync(() -> 1 + 1, executor)
 
 - 简单互斥默认 `synchronized`；只要标志可见用 `volatile`。
 - `wait` 必须配 `synchronized`，条件用 `while`；多条件队列换 `Condition`。
-- 要超时 / 公平 / 死锁规避 → 下一篇；单变量乐观更新 → 原子类篇。
+- 要超时 / 公平 / 死锁规避 → 下文；单变量乐观更新 → 原子类篇。
 
 # Lock族
 
@@ -237,7 +237,7 @@ wait/notify：synchronized → 唯一等待集
 Condition：ReentrantLock → notEmpty / notFull → 各自 await/signal
 ```
 
-`ArrayBlockingQueue` 等阻塞队列底层靠 `Condition`（容器篇）。监视器版见上一篇。
+`ArrayBlockingQueue` 等阻塞队列底层靠 `Condition`（容器篇）。监视器版见上文。
 
 ## 5. 死锁与排查
 
@@ -256,4 +256,4 @@ Condition：ReentrantLock → notEmpty / notFull → 各自 await/signal
 
 - 需要超时 / 公平 / 多条件 → `ReentrantLock` + `Condition`。
 - 读多写少 → `ReadWriteLock` 或 `StampedLock` 乐观读。
-- 死锁靠固定顺序 + `tryLock`；简单互斥仍回上一篇。
+- 死锁靠固定顺序 + `tryLock`；简单互斥仍回上文。

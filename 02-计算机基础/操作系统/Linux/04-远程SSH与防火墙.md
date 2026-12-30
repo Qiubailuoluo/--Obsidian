@@ -95,7 +95,7 @@ sudo nft list ruleset | less     # 最终规则，排障用
 
 同一台机器只用一个前端。ufw 和 firewalld 同时开，或手写 iptables 规则又开 ufw，规则互相覆盖，很难排。
 
-改完用上一篇的 `ss` 和另一台机器 `telnet IP PORT`（或 `Test-NetConnection`）验证，不要只看「规则添加成功」。
+改完用[[02-进程端口与日志|进程端口与日志]]里的 `ss` 和另一台机器 `telnet IP PORT`（或 `Test-NetConnection`）验证，不要只看「规则添加成功」。
 
 ## 4. Docker 端口映射会绕过 ufw
 

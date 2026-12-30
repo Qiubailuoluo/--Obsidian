@@ -190,7 +190,7 @@ Content-Type: application/json
 {"username":"u1","password":"***"}
 ```
 
-响应里的 `token` 留给后续请求（鉴权见同文件夹「实现鉴权 Filter」）。
+响应 `data` 里的 token 留给后续请求（鉴权见下文「实现鉴权 Filter」）。
 
 ## 5. 自检
 
@@ -201,11 +201,9 @@ Content-Type: application/json
 
 - 密码 BCrypt 哈希入库，登录时 `matches` 校验。  
 - JwtService 负责签发与解析，secret 足够长且不进仓库。  
-- 登录成功只返回 token，失败不泄露是用户名错还是密码错。  
+- 登录成功返回 token 与用户 ID，失败不泄露是用户名错还是密码错。  
 
 # 实现鉴权Filter
-
-## 实现鉴权 Filter
 
 登录已能发 JWT 之后：每个受保护请求都要**验 Token，并让业务读到当前用户**。
 
@@ -252,14 +250,14 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
         String header = req.getHeader("Authorization");
         if (header == null || !header.startsWith("Bearer ")) {
-            res.setStatus(401);
+            unauthorized(res);
             return;
         }
         Long userId;
         try {
             userId = jwtService.parseUserId(header.substring(7));
         } catch (Exception e) {
-            res.setStatus(401); // 只把“令牌无效”算作 401，下游业务异常照常抛出
+            unauthorized(res); // 只把“令牌无效”算作 401，下游业务异常照常抛出
             return;
         }
         try {
@@ -268,6 +266,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         } finally {
             UserContext.clear();
         }
+    }
+
+    // Filter 里抛的异常到不了 RestControllerAdvice，统一错误体要自己写
+    private void unauthorized(HttpServletResponse res) throws IOException {
+        res.setStatus(401);
+        res.setContentType("application/json;charset=UTF-8");
+        res.getWriter().write("{\"code\":\"UNAUTHENTICATED\",\"message\":\"未登录或登录已失效\",\"data\":null}");
     }
 }
 ```
@@ -324,13 +329,44 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**", "/doc.html", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/api/auth/**", "/doc.html", "/v3/api-docs/**", "/swagger-ui/**", "/webjars/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
+            // 未认证返回 401（示意，错误体同上面的 unauthorized）
+            .exceptionHandling(e -> e.authenticationEntryPoint((req, res, ex) -> res.setStatus(401)))
             // 自己的 JWT 过滤器放在用户名密码过滤器之前
-            .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(new JwtSecurityFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
         // 用 Security 方案时删掉上面的 FilterConfig，避免过滤器注册两次
         return http.build();
+    }
+}
+```
+
+Security 版过滤器要把身份写进 `SecurityContextHolder`，只写 `UserContext` 的话 `authenticated()` 不会放行：
+
+```java
+public class JwtSecurityFilter extends OncePerRequestFilter {
+    private final JwtService jwtService;
+
+    public JwtSecurityFilter(JwtService jwtService) {
+        this.jwtService = jwtService;
+    }
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+            throws ServletException, IOException {
+        String header = req.getHeader("Authorization");
+        if (header != null && header.startsWith("Bearer ")) {
+            try {
+                Long userId = jwtService.parseUserId(header.substring(7));
+                // 第三个参数是权限列表；要用 hasRole("ADMIN")，这里需给出 ROLE_ADMIN
+                SecurityContextHolder.getContext().setAuthentication(
+                        new UsernamePasswordAuthenticationToken(userId, null, List.of()));
+            } catch (Exception e) {
+                SecurityContextHolder.clearContext();
+            }
+        }
+        chain.doFilter(req, res);
     }
 }
 ```
@@ -342,7 +378,7 @@ public class SecurityConfig {
 | 401 / 403 | 自己 `setStatus` | `AuthenticationEntryPoint` / `AccessDeniedHandler` 统一处理 |
 | 方法级权限 | 无 | `@EnableMethodSecurity` + `@PreAuthorize("hasRole('ADMIN')")` |
 
-改用 Security 时，`JwtAuthFilter` 解析成功后应往 `SecurityContextHolder` 里放 `Authentication`，而不是只写 `UserContext`。签发 Token 交给独立认证中心（Keycloak 等）时，可直接用 `spring-boot-starter-oauth2-resource-server` 配 `jwt()` 校验，不再自写解析。
+签发 Token 交给独立认证中心（Keycloak 等）时，可直接用 `spring-boot-starter-oauth2-resource-server` 配 `jwt()` 校验，不再自写解析。
 
 ## 6. 小结
 

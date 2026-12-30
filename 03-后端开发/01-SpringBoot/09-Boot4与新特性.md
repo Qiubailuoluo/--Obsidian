@@ -1,4 +1,4 @@
-> 上一篇：[[08-可观测性|05-可观测性]]  
+> 上一篇：[[08-可观测性|可观测性]]  
 > 主线停在 Boot 3.5；这一篇讲升 Boot 4 要改什么，以及 3.x 就能用的几项新能力（虚拟线程、AOT、新 HTTP 客户端）。
 
 # 1. 定位
@@ -81,7 +81,7 @@ import tools.jackson.databind.json.JsonMapper;
 JsonMapper mapper = JsonMapper.builder()
         .findAndAddModules()
         .build();
-String json = mapper.writeValueAsString(userVO);
+String json = mapper.writeValueAsString(userResponse);
 ```
 
 | Jackson 2 | Jackson 3 |

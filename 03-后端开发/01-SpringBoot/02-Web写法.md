@@ -1,5 +1,5 @@
 > 上一篇：[[01-起步与配置#起步|起步]]  
-> 包放哪：[[01-经典分层与按功能分包|01-经典分层与按功能分包]]。调度机制：[[01-容器与Bean|01-容器与Bean]]。
+> 包放哪：[[01-经典分层与按功能分包|01-经典分层与按功能分包]]。调度机制：[[03-SpringMVC机制|SpringMVC机制]]。
 
 # 1. 定位
 
@@ -25,8 +25,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ApiResponse<Long> create(@Valid @RequestBody CreateUserRequest dto) {
-        return ApiResponse.success(userService.create(dto));
+    public ResponseEntity<ApiResponse<Long>> create(@Valid @RequestBody CreateUserRequest dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(userService.create(dto)));
     }
 }
 ```
@@ -87,8 +87,17 @@ public class GlobalExceptionHandler {
     // 不单独处理时，校验异常会落进下面的 Exception 兜底，变成 500
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Void>> onValid(MethodArgumentNotValidException ex) {
-        String msg = ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
+        String msg = ex.getBindingResult().getFieldErrors().stream()
+                .findFirst()
+                .map(err -> err.getDefaultMessage())
+                .orElse("参数错误");
         return ResponseEntity.badRequest().body(ApiResponse.fail("INVALID_ARGUMENT", msg));
+    }
+
+    // 请求体解析失败、参数类型不对也是客户端错误
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<ApiResponse<Void>> onBadRequest(Exception ex) {
+        return ResponseEntity.badRequest().body(ApiResponse.fail("INVALID_ARGUMENT", "请求格式或参数类型错误"));
     }
 
     @ExceptionHandler(BusinessException.class)
@@ -104,13 +113,15 @@ public class GlobalExceptionHandler {
 }
 ```
 
+405、415 等其他框架异常在这个写法里仍会落进兜底；正式项目可让处理器继承 `ResponseEntityExceptionHandler` 保留原状态码。
+
 `BusinessException` 自建，带 `status` + `code` + `message`，在 Service 里抛出。完整落法见 [[02-全局异常处理]]。异常如何被 MVC 接住 → Spring 章「SpringMVC 机制」。
 
 # 6. 验证
 
 1. `POST /api/users`，body 缺 `name` → HTTP 400，`code=INVALID_ARGUMENT`。  
 2. `GET /api/users/{id}` 不存在 → Service 抛 `BusinessException`，HTTP 404。  
-3. 成功路径返回 `ApiResponse` 且 `data` 为 Response 对象。
+3. 成功路径返回 `ApiResponse`：查询的 `data` 是 Response 对象，创建返回 201 和新 ID。
 
 # 7. 小结
 

@@ -11,7 +11,7 @@
 
 ```text
 Controller  →  UserService  →  UserMapper / UserRepository  →  DB
-     DTO/VO         事务边界              SQL / ORM
+     Request/Response事务边界              SQL / ORM
 ```
 
 ```java
@@ -30,7 +30,7 @@ public class UserServiceImpl implements UserService {
         if (entity == null) {
             throw new BusinessException(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "用户不存在");
         }
-        return toVO(entity);
+        return toResponse(entity);
     }
 
     @Override
@@ -47,9 +47,9 @@ public class UserServiceImpl implements UserService {
 |----|------|
 | 注入 | 构造器注入 |
 | 事务 | 写操作加在 **Service 实现** 上，不要加在 Controller，也不要加在 private 自调用方法上指望生效 |
-| 转换 | DTO↔Entity↔VO 可用手工方法或 MapStruct；保持边界清晰 |
+| 转换 | Request↔Entity↔Response 可用手工方法或 MapStruct；保持边界清晰 |
 
-事务为何有时不回滚 → [[01-容器与Bean|01-容器与Bean]]（「AOP 与事务」篇）。
+事务为何有时不回滚 → [[02-AOP与事务|AOP与事务]]。
 
 ## 3. 持久化落点（写法级）
 
@@ -190,7 +190,7 @@ public class UserServiceImpl implements UserService {
 
 1. 启动无 `Communications link failure`。  
 2. 插入后再查，与库中一致。  
-3. Service 抛错时写入回滚（对照 [[01-容器与Bean|01-容器与Bean]] 中「AOP 与事务」）。  
+3. Service 抛错时写入回滚（对照 [[02-AOP与事务|AOP与事务]]）。  
 4. 仓库中无明文密码。
 
 ## 6. 排障

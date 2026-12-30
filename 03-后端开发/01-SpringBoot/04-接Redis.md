@@ -23,7 +23,7 @@ Boot 引入 Starter 后会**自动**配好连接工厂和 `StringRedisTemplate`�
   <groupId>org.springframework.boot</groupId>
   <artifactId>spring-boot-starter-data-redis</artifactId>
 </dependency>
-<!-- 若工程没有 Web/Jackson，再显式加 jackson-databind -->
+<!-- 若工程没有 Web/Jackson，再显式加 jackson-databind 和 jackson-datatype-jsr310 -->
 ```
 
 starter 只是 Spring 封装的操作 API（`RedisTemplate` 等），底层还要一个**客户端驱动**负责建连接、发命令、解析返回。默认驱动是 **Lettuce**（Boot 2.0 起就是默认，基于 Netty、线程安全可共享连接）；Jedis 需要显式排除 Lettuce 再引入，除非团队有既定选择，不必换。
@@ -88,6 +88,7 @@ public class RedisConfig {
                         .build(),
                 ObjectMapper.DefaultTyping.NON_FINAL,
                 JsonTypeInfo.As.PROPERTY);
+        // 注意：NON_FINAL 不给 final 类（含 record）写类型信息，这类值请改用指定类型的 Serializer
         // 若值类型多样，Generic 序列化可能写 @class；单类型项目可改用具体 Class 的 Serializer
         GenericJackson2JsonRedisSerializer valSer = new GenericJackson2JsonRedisSerializer(mapper);
 
@@ -174,15 +175,17 @@ public class UserRedisService {
     }
 
     public void put(UserEntity user) {
-        redisTemplate.opsForValue().set("user:" + user.getId(), user, Duration.ofMinutes(10));
+        redisTemplate.opsForValue().set("user:typed:" + user.getId(), user, Duration.ofMinutes(10));
     }
 
     public UserEntity get(Long id) {
-        Object v = redisTemplate.opsForValue().get("user:" + id);
+        Object v = redisTemplate.opsForValue().get("user:typed:" + id);
         return v == null ? null : (UserEntity) v; // Generic 序列化时注意类型；或统一 DTO
     }
 }
 ```
+
+两种写法的存储格式不同，所以用了不同的键前缀，不要混读同一个键。
 
 更新 DB 后记得 **删缓存或短 TTL**（模式见中间件缓存篇），避免脏读。
 
@@ -207,7 +210,7 @@ public UserEntity getById(Long id) { … }
 public void update(Long id, …) { … }
 ```
 
-注意：缓存切面也是 **AOP 代理**，同类自调用不生效（见 [[01-容器与Bean|01-容器与Bean]] 中「AOP 与事务」）。
+注意：缓存切面也是 **AOP 代理**，同类自调用不生效（见 [[02-AOP与事务|AOP与事务]]）。
 
 # 8. 流程
 
@@ -242,5 +245,5 @@ yaml → 自动 RedisConnectionFactory
 - `@Cacheable` 要 `@EnableCaching`，同样受自调用影响。  
 - Redis 挂掉时要有明确失败或降级。  
 
-下一篇：[[05-接RabbitMQ|03-接RabbitMQ]]  
+下一篇：[[05-接RabbitMQ|接RabbitMQ]]  
 返回：[[01-起步与配置|01-起步与配置]]

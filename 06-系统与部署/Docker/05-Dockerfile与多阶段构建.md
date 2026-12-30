@@ -1,5 +1,5 @@
 > 上一篇：[[04-Compose入门]]  
-> 前四篇用的是别人做好的镜像。这一篇把自己的 Spring Boot jar 和 Vite 前端打成镜像：Dockerfile 写法、多阶段构建、健康检查、非 root 运行。
+> 前面几篇用的是别人做好的镜像。这一篇把自己的 Spring Boot jar 和 Vite 前端打成镜像：Dockerfile 写法、多阶段构建、健康检查、非 root 运行。
 
 # 1. Dockerfile 是什么
 

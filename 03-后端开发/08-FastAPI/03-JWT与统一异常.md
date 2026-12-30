@@ -103,13 +103,16 @@ class LoginIn(BaseModel):
     password: str
 
 
+def find_user_by_username(username: str):
+    raise NotImplementedError("接数据库后实现")
+
+
 @router.post("/login")
 def login(body: LoginIn) -> dict[str, str]:  # 账号密码走请求体，不进 URL
-    # user = 查库…
-    # if user is None or not pwd.verify(password, user.password_hash):
-    #     raise HTTPException(status_code=401, detail="bad credentials")
-    user_id = 1  # 示意
-    return {"access_token": create_access_token(user_id), "token_type": "bearer"}
+    user = find_user_by_username(body.username)
+    if user is None or not pwd.verify(body.password, user.password_hash):
+        raise HTTPException(status_code=401, detail="bad credentials")
+    return {"access_token": create_access_token(user.id), "token_type": "bearer"}
 ```
 
 注册：`pwd.hash(raw)` 再入库。
@@ -247,7 +250,7 @@ async def on_valid(_: Request, exc: RequestValidationError) -> JSONResponse:
         f"{'.'.join(str(x) for x in e.get('loc', ()))}: {e.get('msg')}"
         for e in exc.errors()
     )
-    body = Result.fail(40000, msg or "validation error")
+    body = Result.fail(42200, msg or "validation error")
     return JSONResponse(status_code=422, content=body.model_dump())
 
 
