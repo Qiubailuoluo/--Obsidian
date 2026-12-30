@@ -96,4 +96,4 @@ python dataloader_custom.py
 - 数据已在内存用 TensorDataset，读文件、图片用自定义 Dataset
 - 先打印一个 batch 的 shape，确认每一维的含义
 
-返回：[[00-索引]]
+返回：[[07-AI与AI编程/AI+/模型训练/00-索引|模型训练]]
